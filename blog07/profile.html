@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - MiniBlog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">✦ MiniBlog</a>
+                <div class="nav-links" id="nav-links"></div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="profile-header">
+            <h1 id="profile-name">Профиль</h1>
+            <p>Ваши статьи</p>
+        </div>
+        
+        <div style="margin-bottom: 30px;">
+            <a href="article-form.html" class="btn-primary">+ Создать статью</a>
+        </div>
+        
+        <div id="articles-list" class="grid"></div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        (async () => {//Отправляет GET‑запрос к api/auth.php?action=status для получения статуса авторизации
+            const auth = await fetch('api/auth.php?action=status', {
+                credentials: 'include'//credentials: 'include' — гарантирует передачу куки (включая сессию) на сервер
+            }).then(r => r.json());//Ожидает ответа и преобразует его в JSON (r.json())
+            
+            if (!auth.authenticated) {//Проверяет поле authenticated в ответе
+                window.location.href = 'auth.html';
+                return;
+            }
+            
+            document.getElementById('profile-name').textContent = `Профиль: ${auth.login}`;
+            
+            // Загружаем статьи через основную функцию из script.js
+            loadArticles(auth.id);
+        })();
+    </script>
+</body>
+</html>

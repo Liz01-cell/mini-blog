@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход / Регистрация - MiniBlog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">✦ MiniBlog</a>
+                <div class="nav-links" id="nav-links"></div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 500px;">
+        <div class="tabs">
+            <button class="tab active" data-mode="login">Вход</button>
+            <button class="tab" data-mode="register">Регистрация</button>
+        </div>
+        
+        <div class="card">
+            <div id="alert-msg" class="alert"></div>
+            
+            <!-- Важно: id="auth-form" и name у инпутов -->
+            <form id="auth-form" data-mode="login">
+                <div class="form-group" id="email-group" style="display:none;">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="login">Логин</label>
+                    <input type="text" id="login" name="login" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%;">Продолжить</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
